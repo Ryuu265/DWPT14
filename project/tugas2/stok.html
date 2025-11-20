@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Stok Barang</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+      }
+      th,
+      td {
+        border: 1px solid black;
+        padding: 4px;
+        text-align: center;
+      }
+      th {
+        background-color: #d9ead3; /* hijau muda */
+      }
+      .judul {
+        background-color: #b6d7a8;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+      }
+      .periode {
+        background-color: #93c47d;
+        font-size: 13px;
+        font-weight: bold;
+        text-align: center;
+      }
+      .text-left {
+        text-align: left;
+      }
+      .expan-cell {
+        width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <!-- Judul -->
+      <tr>
+        <th class="judul" colspan="17">LAPORAN STOK BARANG PT SELALU SEDIH</th>
+      </tr>
+      <tr>
+        <th class="periode" colspan="17">Periode 1–5 Oktober 2024</th>
+      </tr>
+
+      <!-- Header -->
+      <tr>
+        <th rowspan="2">No</th>
+        <th rowspan="2">Kode Barang</th>
+        <th rowspan="2">Nama Barang</th>
+        <th rowspan="2">Harga Barang</th>
+        <th rowspan="2">Stok Awal</th>
+        <th colspan="2">1-Oct</th>
+        <th colspan="2">2-Oct</th>
+        <th colspan="2">3-Oct</th>
+        <th colspan="2">4-Oct</th>
+        <th colspan="2">5-Oct</th>
+        <th rowspan="2">Sisa Stok</th>
+        <th rowspan="2">Nilai Persediaan Akhir</th>
+      </tr>
+      <tr>
+        <th>Masuk</th>
+        <th>Keluar</th>
+        <th>Masuk</th>
+        <th>Keluar</th>
+        <th>Masuk</th>
+        <th>Keluar</th>
+        <th>Masuk</th>
+        <th>Keluar</th>
+        <th>Masuk</th>
+        <th>Keluar</th>
+      </tr>
+
+      <!-- Data Barang (10 baris) -->
+      <tr>
+        <td>1</td>
+        <td>BJ001</td>
+        <td class="text-left expan-cell">Kemeja Polos Pria</td>
+        <td>Rp 80.000</td>
+        <td>100</td>
+        <td>30</td>
+        <td>20</td>
+        <td>0</td>
+        <td>10</td>
+        <td>5</td>
+        <td>50</td>
+        <td>0</td>
+        <td>10</td>
+        <td>5</td>
+        <td>15</td>
+        <td>150</td>
+        <td>Rp 12.000.000</td>
+      </tr>
+
+      <tr>
+        <td>2</td>
+        <td>BJ002</td>
+        <td class="text-left expan-cell">Blouse Wanita</td>
+        <td>Rp 90.000</td>
+        <td>100</td>
+        <td>30</td>
+        <td>20</td>
+        <td>0</td>
+        <td>10</td>
+        <td>5</td>
+        <td>50</td>
+        <td>0</td>
+        <td>10</td>
+        <td>5</td>
+        <td>15</td>
+        <td>150</td>
+        <td>Rp 13.500.000</td>
+      </tr>
+
+      <tr>
+        <td>3</td>
+        <td>BJ003</td>
+        <td class="text-left expan-cell">Celana Jeans Pria</td>
+        <td>Rp 120.000</td>
+        <td>80</td>
+        <td>20</td>
+        <td>10</td>
+        <td>5</td>
+        <td>15</td>
+        <td>0</td>
+        <td>20</td>
+        <td>10</td>
+        <td>5</td>
+        <td>0</td>
+        <td>10</td>
+        <td>70</td>
+        <td>Rp 8.400.000</td>
+      </tr>
+
+      <tr>
+        <td>4</td>
+        <td>BJ004</td>
+        <td class="text-left expan-cell">Rok Mini Wanita</td>
+        <td>Rp 75.000</td>
+        <td>120</td>
+        <td>15</td>
+        <td>25</td>
+        <td>0</td>
+        <td>20</td>
+        <td>10</td>
+        <td>15</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>5</td>
+        <td>120</td>
+        <td>Rp 9.000.000</td>
+      </tr>
+
+      <tr>
+        <td>5</td>
+        <td>BJ005</td>
+        <td class="text-left expan-cell">Jaket Hoodie Unisex</td>
+        <td>Rp 150.000</td>
+        <td>60</td>
+        <td>10</td>
+        <td>5</td>
+        <td>0</td>
+        <td>10</td>
+        <td>15</td>
+        <td>5</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>5</td>
+        <td>65</td>
+        <td>Rp 9.750.000</td>
+      </tr>
+
+      <tr>
+        <td>6</td>
+        <td>BJ006</td>
+        <td class="text-left expan-cell">Kaos Oblong Pria</td>
+        <td>Rp 50.000</td>
+        <td>200</td>
+        <td>20</td>
+        <td>30</td>
+        <td>10</td>
+        <td>20</td>
+        <td>0</td>
+        <td>40</td>
+        <td>15</td>
+        <td>10</td>
+        <td>5</td>
+        <td>25</td>
+        <td>185</td>
+        <td>Rp 9.250.000</td>
+      </tr>
+
+      <tr>
+        <td>7</td>
+        <td>BJ007</td>
+        <td class="text-left expan-cell">Sepatu Sneakers</td>
+        <td>Rp 200.000</td>
+        <td>70</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>15</td>
+        <td>10</td>
+        <td>5</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>5</td>
+        <td>60</td>
+        <td>Rp 12.000.000</td>
+      </tr>
+
+      <tr>
+        <td>8</td>
+        <td>BJ008</td>
+        <td class="text-left expan-cell">Tas Selempang Wanita</td>
+        <td>Rp 180.000</td>
+        <td>90</td>
+        <td>10</td>
+        <td>15</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>20</td>
+        <td>5</td>
+        <td>5</td>
+        <td>10</td>
+        <td>15</td>
+        <td>85</td>
+        <td>Rp 15.300.000</td>
+      </tr>
+
+      <tr>
+        <td>9</td>
+        <td>BJ009</td>
+        <td class="text-left expan-cell">Topi Baseball</td>
+        <td>Rp 40.000</td>
+        <td>150</td>
+        <td>20</td>
+        <td>10</td>
+        <td>0</td>
+        <td>15</td>
+        <td>10</td>
+        <td>5</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>20</td>
+        <td>150</td>
+        <td>Rp 6.000.000</td>
+      </tr>
+
+      <tr>
+        <td>10</td>
+        <td>BJ010</td>
+        <td class="text-left expan-cell">Gamis Wanita</td>
+        <td>Rp 220.000</td>
+        <td>50</td>
+        <td>5</td>
+        <td>10</td>
+        <td>0</td>
+        <td>5</td>
+        <td>10</td>
+        <td>10</td>
+        <td>0</td>
+        <td>5</td>
+        <td>5</td>
+        <td>10</td>
+        <td>45</td>
+        <td>Rp 9.900.000</td>
+      </tr>
+    </table>
+  </body>
+</html>

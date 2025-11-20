@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List Stok Barang</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        margin: 0;
+        padding: 20px;
+      }
+
+      #main-container {
+        max-width: 1000px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        background: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+
+      th {
+        background: #333;
+        color: white;
+      }
+
+      tbody tr:hover {
+        transform: scale(1.01);
+        transition: 0.2s;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main-container">
+      <h2>List Stok Barang</h2>
+      <div id="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Kode</th>
+              <th>Nama Barang</th>
+              <th>Harga</th>
+              <th>Masuk</th>
+              <th>Keluar</th>
+              <th>Masuk</th>
+              <th>Keluar</th>
+              <th>Masuk</th>
+              <th>Keluar</th>
+              <th>Masuk</th>
+              <th>Keluar</th>
+              <th>Masuk</th>
+              <th>Keluar</th>
+              <th>Total</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>BJ001</td>
+              <td>Kemeja Polos Pria</td>
+              <td>Rp 80.000</td>
+              <td>100</td>
+              <td>30</td>
+              <td>20</td>
+              <td>0</td>
+              <td>10</td>
+              <td>5</td>
+              <td>50</td>
+              <td>0</td>
+              <td>10</td>
+              <td>5</td>
+              <td>150</td>
+              <td>Rp 12.000.000</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>BJ002</td>
+              <td>Blouse Wanita</td>
+              <td>Rp 90.000</td>
+              <td>100</td>
+              <td>30</td>
+              <td>20</td>
+              <td>0</td>
+              <td>10</td>
+              <td>5</td>
+              <td>50</td>
+              <td>0</td>
+              <td>10</td>
+              <td>5</td>
+              <td>150</td>
+              <td>Rp 13.500.000</td>
+            </tr>
+            <!-- lanjutkan baris lainnya sama seperti punyamu -->
+          </tbody>
+        </table>
+      </div>
+      <div style="text-align: center">
+        <button id="toggleColor">Change to colorfull</button>
+      </div>
+    </div>
+
+    <script>
+      $(document).ready(function () {
+        colorLess();
+        $("#toggleColor").click(function () {
+          var textButton = $(this).text();
+          if (textButton == "Change to colorfull") {
+            $(this).text("Change to Colorless");
+            colorFull();
+          } else {
+            $(this).text("Change to colorfull");
+            colorLess();
+          }
+        });
+
+        function colorLess() {
+          $("thead").css("background", "#333").css("color", "white");
+          $("tbody tr:even").css("background", "#f9f9f9").css("color", "black");
+          $("tbody tr:odd").css("background", "#fff").css("color", "black");
+          $("#toggleColor").css("background", "#555").css("color", "white");
+        }
+
+        function colorFull() {
+          $("thead").css("background", "red").css("color", "white");
+          $("tbody tr:even").css("background", "blue").css("color", "white");
+          $("tbody tr:odd").css("background", "yellow").css("color", "black");
+          $("#toggleColor").css("background", "red").css("color", "white");
+        }
+      });
+    </script>
+  </body>
+</html>

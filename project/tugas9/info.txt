@@ -1,0 +1,3 @@
+Nama = Arya Yudhistira
+NIM = 31242312
+Prodi = Manajemen Informatika

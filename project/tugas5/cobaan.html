@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Sederhana</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      nav {
+        background: #333;
+        padding: 10px;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        margin-top: 30px;
+        padding: 15px;
+        background: #333;
+        color: white;
+      }
+
+      /* Dropdown styling */
+      .dropdown {
+        position: relative;
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .mainmenubtn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #6366f1, #4338ca);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        cursor: pointer;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+      }
+
+      .mainmenubtn:hover {
+        background: linear-gradient(135deg, #4f46e5, #312e81);
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+      }
+
+      .mainmenubtn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+      }
+
+      /* Dropdown animasi */
+      .dropdown-child {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        background-color: #fff;
+        min-width: 200px;
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        margin-top: 5px;
+        z-index: 1;
+        text-align: left;
+        transform: translateY(-20px);
+        transition: all 0.4s ease;
+      }
+
+      .dropdown-child a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        border-bottom: 1px solid #eee;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .dropdown-child a:hover {
+        background-color: #4f46e5;
+        color: white;
+      }
+
+      /* Saat dropdown aktif */
+      .dropdown.show .dropdown-child {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Dark mode */
+      .dark-mode {
+        background-color: #121212;
+        color: #ffffff;
+      }
+      .dark-mode nav {
+        background-color: #222;
+      }
+      .dark-mode nav a {
+        color: #4cafef;
+      }
+      .dark-mode footer {
+        background-color: #1f1f1f;
+      }
+      .dark-mode .dropdown-child {
+        background-color: #1f1f1f;
+      }
+      .dark-mode .dropdown-child a {
+        color: #e5e5e5;
+        border-bottom: 1px solid #333;
+      }
+      .dark-mode .dropdown-child a:hover {
+        background-color: #2563eb;
+        color: white;
+      }
+      .dark-mode .container {
+        background: #1f1f1f;
+        color: #f1f1f1;
+      }
+      .dark-mode table {
+        color: #f1f1f1;
+      }
+      .dark-mode table th {
+        background: #2563eb;
+        color: white;
+      }
+      .dark-mode table td {
+        border: 1px solid #555;
+      }
+
+      /* CV & Laporan */
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        background: rgba(30, 30, 30, 0.05);
+        padding: 40px;
+        border-radius: 10px;
+        text-align: left;
+      }
+
+      .section-title {
+        border-left: 6px solid #2a5298;
+        padding-left: 10px;
+        color: #1e3c72;
+        margin-top: 25px;
+        margin-bottom: 10px;
+      }
+
+      .laporan-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        text-align: center;
+        font-size: 15px;
+      }
+
+      .laporan-table th {
+        background: #2a5298;
+        color: white;
+        padding: 10px;
+      }
+
+      .laporan-table td {
+        padding: 8px;
+        border: 1px solid #ddd;
+      }
+
+      .laporan-table tr:nth-child(even) {
+        background: #f9f9f9;
+      }
+
+      .dark-mode .laporan-table th {
+        background: #2563eb;
+      }
+
+      .dark-mode .laporan-table td {
+        border: 1px solid #555;
+      }
+
+      .dark-mode .laporan-table tr:nth-child(even) {
+        background: #2a2a2a;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a onclick="showSection('homeSection')">Home</a>
+      <a onclick="showSection('cvSection')">Tentang</a>
+      <a onclick="showSection('laporanSection')">Laporan Stok</a>
+      <a onclick="toggleDarkMode()">🌙 Mode Gelap</a>
+    </nav>
+
+    <!-- HOME -->
+    <div id="homeSection">
+      <h1>Selamat Datang di Website Sederhana</h1>
+      <p>Website ini dibuat dengan HTML, CSS, dan JavaScript.</p>
+
+      <div style="margin-bottom: 20px">
+        <button onclick="showAlert()">Klik Saya</button>
+      </div>
+
+      <div class="dropdown">
+        <button class="mainmenubtn" onclick="toggleDropdown(event)">
+          Main Menu ⬇
+        </button>
+        <div class="dropdown-child">
+          <a href="https://www.google.com" target="_blank">
+            <i class="fa-brands fa-google"></i> Google
+          </a>
+          <a href="https://www.instagram.com/yudhis_26/" target="_blank">
+            <i class="fa-brands fa-instagram"></i> Instagram
+          </a>
+          <a href="https://www.tokopedia.com/" target="_blank">
+            <i class="fa-solid fa-cart-shopping"></i> Tokopedia
+          </a>
+          <a href="https://sialim.ikmi.ac.id/" target="_blank">
+            <i class="fa-solid fa-graduation-cap"></i> STMIK Ikmi Cirebon
+          </a>
+          <a
+            href="https://www.fizzo.org/page/share/?bid=7460852262005374154&isNew=1&from=copy_link&group=2&d=7676701595148236538&language=id&region=ID"
+            target="_blank"
+          >
+            <i class="fa-solid fa-book"></i> Novelku
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CV -->
+    <div id="cvSection" style="display: none">
+      <div class="container">
+        <center>
+          <img
+            src="https://github.com/Ryuu265/Desain-Web/blob/main/FOTO%20Bg%20Biru%20(1).jpg?raw=true"
+            alt="Foto Arya Yudhistira"
+            style="
+              width: 150px;
+              border-radius: 50%;
+              margin-bottom: 20px;
+              border: 4px solid #2a5298;
+              box-shadow: 0 0 15px rgba(42, 82, 152, 0.6);
+            "
+          />
+        </center>
+        <h1 style="text-align: center; color: #2a5298; margin-bottom: 10px">
+          Arya Yudhistira
+        </h1>
+        <div style="line-height: 1.8; font-size: 16px">
+          <p><b>Tanggal Lahir:</b> 07 September 2000</p>
+          <p><b>Alamat:</b> Jl. Mahoni Raya GSP blok E6, Cirebon, Jawa Barat</p>
+          <p>
+            <b>Email:</b>
+            <a href="mailto:aryay260505@gmail.com">aryay260505@gmail.com</a>
+          </p>
+          <p>
+            <b>Telepon:</b>
+            <a href="https://wa.me/6285703071807" target="_blank"
+              >0857-0307-1807</a
+            >
+          </p>
+          <p>
+            <b>Instagram:</b>
+            <a href="https://www.instagram.com/yudhis_26/" target="_blank"
+              >@yudhis_26</a
+            >
+          </p>
+        </div>
+
+        <h2 class="section-title">Pendidikan</h2>
+        <ul>
+          <li>SMK Negeri 1 Cirebon (2020-2023)</li>
+          <li>STMIK IKMI Cirebon</li>
+        </ul>
+
+        <h2 class="section-title">Pengalaman</h2>
+        <ul>
+          <li>Magang Kelistrikan PT. SENTOSA ASIH JAYA (3 bulan)</li>
+          <li>Freelance Programmer (2022 - sekarang)</li>
+        </ul>
+
+        <h2 class="section-title">Keahlian</h2>
+        <ul>
+          <li>HTML, CSS, PHP, JavaScript</li>
+          <li>Database MySQL</li>
+          <li>UI/UX Design</li>
+          <li>Microsoft Office</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- LAPORAN -->
+    <div id="laporanSection" style="display: none">
+      <main>
+        <h2 style="text-align: center; margin-bottom: 5px">
+          LAPORAN STOK BARANG PT Selalu Ceria
+        </h2>
+        <p style="text-align: center; margin-bottom: 20px">
+          Periode 1–31 Oktober 2024
+        </p>
+
+        <table class="laporan-table">
+          <tr>
+            <th>No</th>
+            <th>Kode Barang</th>
+            <th>Nama Barang</th>
+            <th>Harga Barang</th>
+            <th>Stok Awal</th>
+            <th>Sisa Stok</th>
+            <th>Nilai Persediaan Akhir</th>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>B1001</td>
+            <td>Kemeja Polos Pria</td>
+            <td>Rp 80.000</td>
+            <td>100</td>
+            <td>150</td>
+            <td>Rp 12.000.000</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>B1002</td>
+            <td>Celana Jeans Pria</td>
+            <td>Rp 120.000</td>
+            <td>80</td>
+            <td>70</td>
+            <td>Rp 8.400.000</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>B1003</td>
+            <td>Jaket Denim Pria</td>
+            <td>Rp 250.000</td>
+            <td>70</td>
+            <td>90</td>
+            <td>Rp 22.500.000</td>
+          </tr>
+        </table>
+      </main>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Website Sederhana</p>
+    </footer>
+
+    <script>
+      // alert contoh
+      function showAlert() {
+        alert("Halo! Ini adalah pesan dari tombol.");
+      }
+
+      // dark mode toggle
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+      }
+
+      // tampilkan section sesuai menu
+      function showSection(sectionId) {
+        document
+          .querySelectorAll("#homeSection, #cvSection, #laporanSection")
+          .forEach((el) => (el.style.display = "none"));
+        document.getElementById(sectionId).style.display = "block";
+      }
+
+      // dropdown toggle
+      function toggleDropdown(event) {
+        event.stopPropagation();
+        document.querySelector(".dropdown").classList.toggle("show");
+      }
+
+      // klik di luar → tutup dropdown
+      window.onclick = function (e) {
+        if (!e.target.closest(".dropdown")) {
+          document.querySelector(".dropdown").classList.remove("show");
+        }
+      };
+    </script>
+  </body>
+</html>

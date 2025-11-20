@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Multimedia di HTML</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f8f9fa;
+        text-align: center; /* Menengahkan semua konten inline di body */
+        padding-top: 60px;
+      }
+
+      h2 {
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      img {
+        /* display: block; Dihilangkan agar text-align: center bekerja */
+        margin: 20px auto;
+        border: 2px solid black;
+        outline: none;
+      }
+
+      audio,
+      video {
+        display: block;
+        margin: 20px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Gambar</h2>
+    <img src="Oguri Cap.png" width="250" height="250" alt="Oguri Cap" />
+
+    <h2>Audio</h2>
+    <audio controls>
+      <source src="Toward Her Light.mp3" />
+    </audio>
+
+    <h2>Video</h2>
+    <video width="320" height="240" controls>
+      <source src="Video.mp4" type="video/mp4" />
+    </video>
+  </body>
+</html>

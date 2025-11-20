@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PT Semoga Maju - Layout Responsif (Mode Toggle)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      /* ======================================= */
+      /* BASE / LIGHT MODE (Default) STYLES */
+      /* ======================================= */
+      body {
+        background-color: #f8f9fa; /* Light Gray */
+        color: #212529; /* Dark text */
+        transition: background-color 0.3s, color 0.3s; /* Transisi halus */
+      }
+      .bg-custom-light {
+        background-color: #ffffff !important;
+        border-color: #dee2e6 !important;
+      }
+      .card {
+        background-color: #ffffff;
+        color: #212529;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+      }
+      .dropdown-item {
+        color: #212529;
+      }
+
+      /* ======================================= */
+      /* ANIMASI DROP DOWN (FADE-IN) (NEW) */
+      /* ======================================= */
+      .dropdown-menu {
+        /* Mulai dengan opacity 0 (tersembunyi) */
+        opacity: 0;
+        /* Mulai dengan sedikit di atas */
+        transform: translateY(10px);
+        /* Terapkan transisi pada opacity dan transform */
+        transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        /* Pastikan elemen di atas yang lain saat muncul */
+        display: block;
+      }
+
+      /* Saat dropdown terbuka (Bootstrap menambahkan class 'show') */
+      .dropdown-menu.show {
+        /* Jadikan terlihat (opacity 1) */
+        opacity: 1;
+        /* Geser ke posisi normal (transform 0) */
+        transform: translateY(0);
+      }
+
+      /* Bootstrap biasanya sudah mengatur display:none, kita bisa menambahkan ini untuk memastikan transisi penutupan berjalan lancar */
+      .dropdown-menu:not(.show) {
+        /* Ini mengontrol transisi saat menghilang */
+        transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+      }
+
+      /* ======================================= */
+      /* ANIMASI TOMBOL KONTAK (HOVER) */
+      /* ======================================= */
+      #kontakDropdownToggle {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-radius: 4px;
+        padding: 8px 12px;
+      }
+
+      #kontakDropdownToggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: rgba(0, 0, 0, 0.05);
+        color: #212529 !important;
+      }
+
+      /* ======================================= */
+      /* DARK MODE STYLES */
+      /* ======================================= */
+      body.dark-mode {
+        background-color: #121212;
+        color: #f8f9fa;
+      }
+      body.dark-mode .bg-custom-light {
+        background-color: #212529 !important;
+        color: #f8f9fa !important;
+        border-color: #343a40 !important;
+      }
+      body.dark-mode .card {
+        background-color: #2c3034;
+        color: #f8f9fa;
+        border: 1px solid #495057;
+      }
+      body.dark-mode .nav-link {
+        color: #cccccc !important;
+      }
+      body.dark-mode .text-muted {
+        color: #adb5bd !important;
+      }
+      body.dark-mode .dropdown-menu {
+        background-color: #212529;
+        border-color: #343a40;
+      }
+      body.dark-mode .dropdown-item {
+        color: #f8f9fa;
+      }
+      body.dark-mode .dropdown-item:hover {
+        background-color: #343a40;
+      }
+      body.dark-mode #kontakDropdownToggle:hover {
+        box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+        background-color: #343a40;
+        color: #f8f9fa !important;
+      }
+    </style>
+  </head>
+  <body class="light-mode">
+    <button
+      id="modeToggle"
+      class="btn btn-dark position-fixed top-0 end-0 m-3 z-3"
+    >
+      Ganti ke Dark Mode
+    </button>
+
+    <div class="container-fluid">
+      <header
+        class="row bg-primary text-white text-center d-flex align-items-center"
+        style="padding: 2rem 0"
+      >
+        <div class="col-12">
+          <h1>PT Semoga Maju</h1>
+          <p class="lead mb-0">Solusi Semoga Punya Solusi</p>
+        </div>
+      </header>
+
+      <nav class="row py-2 bg-custom-light shadow-sm">
+        <div class="col-12">
+          <ul class="nav justify-content-center flex-wrap">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#tentang">Tentang</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#layanan">Layanan</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="kontakDropdownToggle"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                **Kontak**
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="kontakDropdownToggle">
+                <li>
+                  <a class="dropdown-item" href="mailto:aryay260505@gmail.com"
+                    >Email Perusahaan</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="tel:+6281234567890"
+                    >Telepon (WA)</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li><a class="dropdown-item" href="#">Alamat Kantor</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <section class="row my-4 px-3">
+        <div class="col-12 col-md-4 mb-3 mb-md-0" id="tentang">
+          <div class="p-3 border rounded text-center bg-custom-light">
+            <img
+              src="https://raw.githubusercontent.com/Ryuu265/Desain-Web/refs/heads/main/FOTO%20Bg%20Biru%20%281%29.jpg"
+              alt="Foto Profil"
+              class="img-fluid mb-3 rounded"
+            />
+            <h5 class="mb-0">Arya Yudhistira</h5>
+            <p class="text-muted">CEO & Founder</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <div class="p-3 border rounded h-100 bg-custom-light">
+            <h2>Tentang Perusahaan</h2>
+            <p>
+              PT Semoga Maju adalah perusahaan teknologi kreatif yang bergerak
+              di bidang pengembangan website, desain grafis, dan aplikasi
+              mobile. Kami berdiri dengan semangat untuk membantu bisnis dan
+              individu menghadirkan identitas digital yang kuat, profesional,
+              dan mudah diakses di era modern. Didirikan pada tahun 2021 di
+              Cirebon, Indonesia, PT Semoga Maju telah menjadi mitra tepercaya
+              bagi berbagai klien yang ingin meningkatkan visibilitas dan
+              efisiensi digital mereka melalui teknologi terkini.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="row my-4 px-3" id="layanan">
+        <div class="col-12 mb-3">
+          <h2 class="text-center">Layanan Kami</h2>
+        </div>
+
+        <div class="col-12 col-md-4 mb-4">
+          <div class="card shadow h-100">
+            <img
+              src="https://via.placeholder.com/300x200/007bff/ffffff?text=Web+Development"
+              class="card-img-top"
+              alt="Web Development"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Web Development</h5>
+              <p class="card-text">
+                Layanan pembuatan website yang responsif dan berkinerja tinggi
+                menggunakan teknologi terkini.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-4">
+          <div class="card shadow h-100">
+            <img
+              src="https://via.placeholder.com/300x200/28a745/ffffff?text=Desain+Grafis"
+              class="card-img-top"
+              alt="Desain Grafis"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Desain Grafis</h5>
+              <p class="card-text">
+                Solusi desain visual untuk branding, materi pemasaran, dan
+                konten media sosial yang menarik.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-4 mb-4">
+          <div class="card shadow h-100">
+            <img
+              src="https://via.placeholder.com/300x200/ffc107/000000?text=Aplikasi+Mobile"
+              class="card-img-top"
+              alt="Aplikasi Mobile"
+            />
+            <div class="card-body">
+              <h5 class="card-title">Aplikasi Mobile</h5>
+              <p class="card-text">
+                Pengembangan aplikasi mobile custom untuk platform Android dan
+                iOS dengan fokus pada UX/UI.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="row bg-dark text-white text-center py-3">
+        <div class="col-12">
+          <p class="mb-0">
+            &copy; 2025 PT Digital Kreatif Nusantara. All rights reserved.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const body = document.body;
+        const toggleButton = document.getElementById("modeToggle");
+
+        // Fungsi untuk menyimpan preferensi mode ke Local Storage
+        function setMode(mode) {
+          if (mode === "dark") {
+            body.classList.add("dark-mode");
+            body.classList.remove("light-mode");
+            toggleButton.textContent = "Ganti ke Light Mode";
+            localStorage.setItem("theme", "dark");
+          } else {
+            body.classList.add("light-mode");
+            body.classList.remove("dark-mode");
+            toggleButton.textContent = "Ganti ke Dark Mode";
+            localStorage.setItem("theme", "light");
+          }
+        }
+
+        // Memuat preferensi mode saat halaman dimuat
+        const savedTheme = localStorage.getItem("theme") || "light"; // Default: light
+        setMode(savedTheme);
+
+        // Event listener untuk tombol toggle
+        toggleButton.addEventListener("click", function () {
+          if (body.classList.contains("dark-mode")) {
+            setMode("light");
+          } else {
+            setMode("dark");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

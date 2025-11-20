@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake Game</title>
+
+    <!-- Font Retro -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Press Start 2P", cursive, Arial, sans-serif;
+        text-align: center;
+        background-color: #222;
+        color: #eee;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      h2 {
+        margin-bottom: 20px;
+        font-size: 1.5em;
+        color: #0f0;
+      }
+
+      .score-container {
+        display: flex;
+        justify-content: space-between;
+        width: 400px; /* sama dengan canvas */
+        margin-bottom: 10px;
+        font-size: 14px;
+      }
+
+      canvas {
+        background-color: #333;
+        border: 5px solid #0f0;
+        display: block;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+      }
+
+      button {
+        margin-top: 25px;
+        padding: 12px 25px;
+        font-size: 1em;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: #0a0;
+        color: white;
+        transition: background-color 0.3s ease, transform 0.1s ease;
+        font-family: "Press Start 2P", cursive;
+      }
+
+      button:hover {
+        background-color: #0c0;
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Selamat Datang di Game Ular Sederhana</h2>
+
+    <!-- Skor -->
+    <div class="score-container">
+      <div id="currentScore">SKOR: 0</div>
+      <div id="topScore">TOP SKOR: 0</div>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gamecanvas" width="400" height="400"></canvas>
+
+    <!-- Tombol -->
+    <button id="restartButton">Mulai Ulang</button>
+
+    <!-- Script Game -->
+    <script src="snake.js"></script>
+  </body>
+</html>

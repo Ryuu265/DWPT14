@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Sederhana</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+      nav {
+        background: #333;
+        padding: 10px;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      footer {
+        margin-top: 30px;
+        padding: 15px;
+        background: #333;
+        color: white;
+      }
+
+      /* Dropdown styling */
+      .dropdown {
+        position: relative;
+        display: inline-block;
+        margin-top: 20px;
+      }
+
+      .mainmenubtn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #6366f1, #4338ca);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        cursor: pointer;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+      }
+
+      .mainmenubtn:hover {
+        background: linear-gradient(135deg, #4f46e5, #312e81);
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.5);
+      }
+
+      .mainmenubtn:active {
+        transform: scale(0.95);
+        transition: transform 0.1s ease;
+      }
+
+      /* Dropdown animasi slide dari atas */
+      .dropdown-child {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        position: absolute;
+        background-color: #fff;
+        min-width: 200px;
+        box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        margin-top: 5px;
+        z-index: 1;
+        text-align: left;
+
+        /* efek transisi */
+        transform: translateY(-20px);
+        transition: all 0.4s ease;
+      }
+
+      .dropdown-child a {
+        color: #333;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        border-bottom: 1px solid #eee;
+        transition: all 0.3s ease-in-out;
+      }
+
+      .dropdown-child a:hover {
+        background-color: #4f46e5;
+        color: white;
+      }
+
+      /* Saat dropdown aktif */
+      .dropdown.show .dropdown-child {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Dark mode untuk dropdown */
+      .dark-mode .dropdown-child {
+        background-color: #1f1f1f;
+      }
+      .dark-mode .dropdown-child a {
+        color: #e5e5e5;
+        border-bottom: 1px solid #333;
+      }
+      .dark-mode .dropdown-child a:hover {
+        background-color: #2563eb;
+        color: white;
+      }
+
+      /* dark mode */
+      .dark-mode {
+        background-color: #121212;
+        color: #ffffff;
+      }
+      .dark-mode nav {
+        background-color: #222;
+      }
+      .dark-mode nav a {
+        color: #4cafef;
+      }
+      .dark-mode footer {
+        background-color: #1f1f1f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigasi -->
+    <nav>
+      <a onclick="loadPage('DropDown.html')">Home</a>
+      <a onclick="loadPage('cv.html')">Tentang</a>
+      <a onclick="loadPage('laporan.html')">Laporan Stok</a>
+      <a onclick="toggleDarkMode()">🌙 Mode Gelap</a>
+    </nav>
+
+    <!-- Konten dinamis -->
+    <div id="content">
+      <h1>Selamat Datang di Website Sederhana</h1>
+      <p>Website ini dibuat dengan HTML, CSS, dan JavaScript.</p>
+      <button onclick="showAlert()">Klik Saya</button>
+    </div>
+
+    <!-- Dropdown Menu -->
+    <div class="dropdown">
+      <button class="mainmenubtn" onclick="toggleDropdown()">
+        Main Menu ⬇
+      </button>
+      <div class="dropdown-child">
+        <a href="https://www.google.com" target="_blank">
+          <i class="fa-brands fa-google"></i> Google
+        </a>
+        <a href="https://www.instagram.com/yudhis_26/" target="_blank">
+          <i class="fa-brands fa-instagram"></i> Instagram
+        </a>
+        <a href="https://www.tokopedia.com/" target="_blank">
+          <i class="fa-solid fa-cart-shopping"></i> Tokopedia
+        </a>
+        <a href="https://sialim.ikmi.ac.id/" target="_blank">
+          <i class="fa-solid fa-graduation-cap"></i> STMIK Ikmi Cirebon
+        </a>
+        <a
+          href="https://www.fizzo.org/page/share/?bid=7460852262005374154&isNew=1&from=copy_link&group=2&d=7676701595148236538&language=id&region=ID"
+          target="_blank"
+        >
+          <i class="fa-solid fa-book"></i> Novelku
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Website Sederhana</p>
+    </footer>
+
+    <script>
+      // alert contoh
+      function showAlert() {
+        alert("Halo! Ini adalah pesan dari tombol.");
+      }
+
+      // dark mode toggle
+      function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+      }
+
+      // fungsi load page ke dalam #content
+      function loadPage(page) {
+        fetch(page)
+          .then((res) => res.text())
+          .then((data) => {
+            document.getElementById("content").innerHTML = data;
+          })
+          .catch((err) => {
+            document.getElementById("content").innerHTML =
+              "<p>Halaman gagal dimuat.</p>";
+          });
+      }
+
+      // dropdown toggle
+      function toggleDropdown() {
+        document.querySelector(".dropdown").classList.toggle("show");
+      }
+    </script>
+  </body>
+</html>

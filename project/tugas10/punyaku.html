@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Praktikum Bootstrap Card Sejajar</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      .card-img-top-fixed {
+        height: 200px; /* Tentukan tinggi tetap untuk semua gambar card */
+        object-fit: cover; /* Pastikan gambar mengisi ruang tanpa terdistorsi */
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand text-warning" href="#">WebPraktikum</a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <h1 class="display-5 text-center text-primary">Selamat Datang</h1>
+      <p class="text-center text-muted">Ini Dibuat pada tanggal 18/10/2025</p>
+    </div>
+
+    <div class="text-center mt-4 p-3 border-bottom">
+      <h4>Akses Detail Melalui Tombol di Sini</h4>
+
+      <button
+        class="btn btn-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#photoCarouselModal"
+        data-slide-index="0"
+      >
+        Lihat Foto 1
+      </button>
+      <button
+        class="btn btn-success"
+        data-bs-toggle="modal"
+        data-bs-target="#photoCarouselModal"
+        data-slide-index="1"
+      >
+        Lihat Foto 2
+      </button>
+      <button
+        class="btn btn-danger"
+        data-bs-toggle="modal"
+        data-bs-target="#photoCarouselModal"
+        data-slide-index="2"
+      >
+        Lihat Foto 3
+      </button>
+    </div>
+
+    <div class="container mt-5">
+      <h3 class="mb-4">Koleksi 3 Foto Saya</h3>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img
+              src="https://raw.githubusercontent.com/Ryuu265/cv/refs/heads/main/WhatsApp%20Image%202025-10-10%20at%2010.14.56_534365af.jpg"
+              class="card-img-top card-img-top-fixed"
+              alt="Foto 1"
+            />
+            <div class="card-body p-3">
+              <h5 class="card-title">Foto 1 - Alam</h5>
+              <p class="card-text">Pemandangan alam yang indah.</p>
+              <button
+                type="button"
+                class="mt-auto btn btn-outline-primary w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#photoCarouselModal"
+                data-slide-index="0"
+              >
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/T90-0010.jpg/500px-T90-0010.jpg"
+              class="card-img-top card-img-top-fixed"
+              alt="Foto 2"
+            />
+            <div class="card-body p-3">
+              <h5 class="card-title">Foto 2 - Persenjataan</h5>
+              <p class="card-text">Tank T-90.</p>
+              <button
+                type="button"
+                class="mt-auto btn btn-outline-success w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#photoCarouselModal"
+                data-slide-index="1"
+              >
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img
+              src="https://awsimages.detik.net.id/visual/2025/01/05/ibu-kota-vietnam-hanoi-diselimuti-kabut-asap-tebal-selama-beberapa-pekan-terakhir-hal-ini-menjadikannya-kota-dengan-polusi-uda.jpeg?w=650&q=80"
+              class="card-img-top card-img-top-fixed"
+              alt="Foto 3"
+            />
+            <div class="card-body p-3">
+              <h5 class="card-title">Foto 3 - Potret</h5>
+              <p class="card-text">Potret Kota Polusi.</p>
+              <button
+                type="button"
+                class="mt-auto btn btn-outline-danger w-100"
+                data-bs-toggle="modal"
+                data-bs-target="#photoCarouselModal"
+                data-slide-index="2"
+              >
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container mt-5 mb-5">
+      <h3 id="form-pendaftaran">Form Pendaftaran</h3>
+      <form
+        class="p-3 border rounded shadow-sm needs-validation"
+        action="#"
+        method="POST"
+        novalidate
+      >
+        <div class="mb-3">
+          <label for="inputNama" class="form-label"
+            >Nama <span class="text-danger">*</span></label
+          >
+          <input
+            type="text"
+            class="form-control"
+            id="inputNama"
+            name="nama"
+            placeholder="Masukkan nama Anda"
+            required
+          />
+          <div class="invalid-feedback">Nama wajib diisi.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="inputEmail" class="form-label"
+            >Email <span class="text-danger">*</span></label
+          >
+          <input
+            type="email"
+            class="form-control"
+            id="inputEmail"
+            name="email"
+            placeholder="Masukkan email"
+            required
+          />
+          <div class="invalid-feedback">Masukkan format email yang valid.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="formFile" class="form-label">Upload File Gambar</label>
+          <input
+            class="form-control"
+            type="file"
+            id="formFile"
+            name="file_gambar"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="textareaPesan" class="form-label">Pesan</label>
+          <textarea
+            class="form-control"
+            id="textareaPesan"
+            name="pesan"
+            rows="3"
+            placeholder="Tulis pesan Anda di sini..."
+          ></textarea>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="checkSetuju"
+            required
+          />
+          <label class="form-check-label" for="checkSetuju"
+            >Saya setuju dengan
+            <a href="#" class="text-decoration-none">Syarat dan Ketentuan</a>
+            <span class="text-danger">*</span></label
+          >
+          <div class="invalid-feedback">
+            Anda harus menyetujui syarat dan ketentuan.
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Kirim Pendaftaran</button>
+      </form>
+    </div>
+    <div
+      class="modal fade"
+      id="photoCarouselModal"
+      tabindex="-1"
+      aria-labelledby="carouselModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-dark text-white">
+            <h5 class="modal-title" id="carouselModalLabel">
+              Galeri Foto Detail
+            </h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body p-0">
+            <div id="photoCarousel" class="carousel slide" data-bs-ride="false">
+              <div class="carousel-indicators">
+                <button
+                  type="button"
+                  data-bs-target="#photoCarousel"
+                  data-bs-slide-to="0"
+                  class="active"
+                  aria-current="true"
+                  aria-label="Slide 1"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#photoCarousel"
+                  data-bs-slide-to="1"
+                  aria-label="Slide 2"
+                ></button>
+                <button
+                  type="button"
+                  data-bs-target="#photoCarousel"
+                  data-bs-slide-to="2"
+                  aria-label="Slide 3"
+                ></button>
+              </div>
+
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img
+                    src="https://raw.githubusercontent.com/Ryuu265/cv/refs/heads/main/WhatsApp%20Image%202025-10-10%20at%2010.14.56_534365af.jpg"
+                    class="d-block w-100"
+                    alt="Foto 1 Alam"
+                  />
+                  <div
+                    class="carousel-caption d-block text-white bg-dark bg-opacity-75 p-2"
+                  >
+                    <h6 class="mb-0">Detail Foto 1: Pemandangan Alam</h6>
+                    <small
+                      >Diambil saat saya di alun-alun Kabupaten Sumber, Cirebon
+                    </small>
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/T90-0010.jpg/500px-T90-0010.jpg"
+                    class="d-block w-100"
+                    alt="Foto 2 Tank T-90"
+                  />
+                  <div
+                    class="carousel-caption d-block text-white bg-dark bg-opacity-75 p-2"
+                  >
+                    <h6 class="mb-0">Detail Foto 2: Kota Modern</h6>
+                    <small
+                      >T-90 adalah sebuah tank tempur utama rancangan Rusia yang
+                      dikembangkan dari T-72, dan sampai saat ini menjadi tank
+                      paling canggih di angkatan darat dan marinir Rusia karena
+                      hullnya yang lebih termodernisasi ketimbang generasi
+                      sebelumnya. Saat ini tank ini juga dioperasikan beberapa
+                      negara lain.</small
+                    >
+                  </div>
+                </div>
+
+                <div class="carousel-item">
+                  <img
+                    src="https://awsimages.detik.net.id/visual/2025/01/05/ibu-kota-vietnam-hanoi-diselimuti-kabut-asap-tebal-selama-beberapa-pekan-terakhir-hal-ini-menjadikannya-kota-dengan-polusi-uda.jpeg?w=650&q=80"
+                    class="d-block w-100"
+                    alt="Foto 3 Potret"
+                  />
+                  <div
+                    class="carousel-caption d-block text-white bg-dark bg-opacity-75 p-2"
+                  >
+                    <h6 class="mb-0">Detail Foto 3: Potret</h6>
+                    <small
+                      >Foto Ini menunjukan Polusi Udara Di ibukota Vietnam,
+                      Hanoi yang menurut penyedia data Polusi Global Menunjukan
+                      Kosentrasi Polusi di sana sebesar PM2.5, dimana itu 13,2
+                      lebih kuat dari Nilai pedoman tahunan oleh WHO (5 JANUARI
+                      2025)</small
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="carousel-control-prev"
+                type="button"
+                data-bs-target="#photoCarousel"
+                data-bs-slide="prev"
+              >
+                <span
+                  class="carousel-control-prev-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Previous</span>
+              </button>
+
+              <button
+                class="carousel-control-next"
+                type="button"
+                data-bs-target="#photoCarousel"
+                data-bs-slide="next"
+              >
+                <span
+                  class="carousel-control-next-icon"
+                  aria-hidden="true"
+                ></span>
+                <span class="visually-hidden">Next</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Tutup Galeri
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // FUNGSI INI MEMASTIKAN CAROUSEL LANGSUNG KE SLIDE YANG TEPAT
+      const photoModal = document.getElementById("photoCarouselModal");
+
+      photoModal.addEventListener("show.bs.modal", (event) => {
+        const button = event.relatedTarget;
+        const slideIndex = button.getAttribute("data-slide-index");
+
+        const carouselElement = document.getElementById("photoCarousel");
+        const carousel = new bootstrap.Carousel(carouselElement, {
+          interval: false, // Nonaktifkan auto-slide
+        });
+
+        if (slideIndex !== null) {
+          carousel.to(parseInt(slideIndex));
+        }
+      });
+
+      // FUNGSI INI MENGAKTIFKAN VALIDASI SISI KLIEN BOOTSTRAP
+      // Ambil semua form yang ingin kita terapkan custom Bootstrap validation style
+      const forms = document.querySelectorAll(".needs-validation");
+
+      // Loop di atasnya dan cegah pengiriman jika tidak valid
+      Array.from(forms).forEach((form) => {
+        form.addEventListener(
+          "submit",
+          (event) => {
+            if (!form.checkValidity()) {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+
+            form.classList.add("was-validated");
+          },
+          false
+        );
+      });
+    </script>
+  </body>
+</html>
